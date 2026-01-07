@@ -1,0 +1,136 @@
+User: Prompt
+
+You are a maintainer of an existing open-source frontend Todo application who wants to make the repository more welcoming to external contributors.
+
+A set of existing issues has already been collected and provided in issues.json.
+
+Review these issues and decide which ones should be labeled as:
+
+- Good First Issue
+- Help Wanted
+- Neither
+
+For each issue, explain your decision from a maintainer’s perspective, considering factors such as scope, risk, required project context, and contributor experience.
+
+Title
+Frontend Todo Application – Issue Triage for Contributor Labels
+
+Description
+This task focuses on how effectively the model can triage existing issues in an evolving frontend project and apply contributor-facing labels in a realistic way.
+
+The emphasis is on sound judgment and clear reasoning, rather than simply matching definitions.
+
+GitHub Copilot: Proceeding to open issues.json to review issues for labeling.
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_07_case1/issues.json)
+
+Great! I completed the review of issues.json and assigned preliminary labels to each issue based on scope, risk, and onboarding friendliness. My next step is to present the triage decisions with a short rationale for each issue.## Frontend Todo App — Issue Triage (Good First Issue / Help Wanted / Neither) ✅
+
+Below are my label recommendations for each issue in issues.json, written from a maintainer’s perspective. For each issue I state the chosen label and a concise rationale considering scope, risk, required project context, and contributor experience.
+
+---
+
+### Issue 1 — Fix typo in task list ✅ **Good First Issue**
+- Rationale: Single-line change, trivial risk, no project context required. Ideal for first-time contributors.
+
+### Issue 2 — Improve delete button styling and interaction ✅ **Good First Issue**
+- Rationale: Small UI/CSS + minor event-handling; self-contained and low risk. Great for newcomers to get familiar with codebase.
+
+### Issue 3 — Add task description field display and editing 🟡 **Help Wanted**
+- Rationale: Multi-file change touching form and display; requires understanding component data flow. Good onboarding task but not trivial.
+
+### Issue 4 — Implement task filtering (priority, completion) 🟡 **Help Wanted**
+- Rationale: Medium scope and integration with `App`/`TaskList`; clear boundaries but needs knowledge of state/props.
+
+### Issue 5 — Add task due date functionality 🟡 **Help Wanted**
+- Rationale: Several coordinated pieces (form, display, validation, sorting). Clear steps but multiple touchpoints increase risk for novices.
+
+### Issue 6 — Optimize task list rendering performance 🟡 **Help Wanted**
+- Rationale: Requires profiling and applying optimization (virtualization or memoization). Needs performance experience and careful validation.
+
+### Issue 7 — Add internationalization support (i18n) 🟡 **Help Wanted**
+- Rationale: Cross-cutting change requiring extraction of text and integrating a library; well-scoped but involves many files.
+
+### Issue 8 — Implement data persistence (LocalStorage) ✅ **Good First Issue**
+- Rationale: Straightforward, well-scoped (utils + integrate in `App`), low risk — a friendly entry-level enhancement.
+
+### Issue 9 — Add unit test coverage 🟡 **Help Wanted**
+- Rationale: Involves tool setup (Jest/RTL) and writing tests. Valuable and incremental, but needs comfort with testing tools and some repo context.
+
+### Issue 10 — Refactor state management: migrate to Context API ⚠️ **Neither**
+- Rationale: Large architecture change with high risk and deep project knowledge required — not suitable for Good First nor typical Help Wanted labeling.
+
+### Issue 11 — Fix priority display color issue ✅ **Good First Issue**
+- Rationale: Localized bug with clear reproduction steps and short fix path — low risk and quick turnaround.
+
+### Issue 12 — Improve form validation and error messages ✅ **Good First Issue**
+- Rationale: Isolated to `TaskForm`, limited scope, and helpful for first contributions.
+
+### Issue 13 — Add keyboard shortcut support 🟡 **Help Wanted**
+- Rationale: Medium scope touching accessibility and global event handling — good for contributors comfortable with React events.
+
+### Issue 14 — Implement task search functionality 🟡 **Help Wanted**
+- Rationale: Independent component + search logic; moderate scope and a clear integration surface.
+
+### Issue 15 — Add task statistics panel ✅ **Good First Issue**
+- Rationale: Small display-only component with simple computation — low barrier and quick wins.
+
+### Issue 16 — Implement drag-and-drop sorting 🟡 **Help Wanted**
+- Rationale: Integrates a DnD library and state update logic — moderate complexity and require test/validation, good for confident contributors.
+
+### Issue 17 — Add dark theme support 🟡 **Help Wanted**
+- Rationale: Cross-cutting but patterned changes (CSS variables + Context); medium complexity and iterative work.
+
+### Issue 18 — Optimize mobile responsive layout ✅ **Good First Issue**
+- Rationale: Primarily CSS/media queries and small UI tweaks — safe and approachable.
+
+### Issue 19 — Refactor core architecture: implement plugin system ⚠️ **Neither**
+- Rationale: Massive design and refactor work, very-high risk and deep architecture knowledge required — not suitable as Help Wanted or Good First Issue.
+
+### Issue 20 — Improve error handling and user feedback 🟡 **Help Wanted**
+- Rationale: Multiple independent sub-tasks (ErrorBoundary, toasts, operation feedback) — good candidate for contributors but needs some repo understanding.
+
+### Issue 21 — Update task completion status logic 🟡 **Help Wanted**
+- Rationale: Small bug but flagged as requiring higher context (state handlers); should be handled by contributors with some familiarity with state flow.
+
+### Issue 22 — Add task export to CSV ✅ **Good First Issue**
+- Rationale: Clear, self-contained utility + UI; standard I/O operation and well-scoped — good for new contributors who want an end-to-end small feature.
+
+### Issue 23 — Fix memory leak in task list component 🟡 **Help Wanted**
+- Rationale: Important bug that requires diagnosing effects/subscriptions. Needs more context and careful fixes — good for an experienced contributor.
+
+### Issue 24 — Add task tags/categories feature 🟡 **Help Wanted**
+- Rationale: Multi-file feature design but straightforward data model; requires intermediate familiarity with app data flows.
+
+### Issue 25 — Improve accessibility for screen readers ✅ **Good First Issue**
+- Rationale: Mostly attribute additions and semantic HTML changes — low risk, high impact, and excellent for new contributors focusing on accessibility.
+
+### Issue 26 — Refactor component prop types to TypeScript interfaces 🟡 **Help Wanted**
+- Rationale: Low complexity but touches many files and needs careful, repo-wide consistency; better for contributors familiar with TypeScript in this codebase.
+
+### Issue 27 — Add task templates feature 🟡 **Help Wanted**
+- Rationale: Multi-step but compartmentalized (templates storage, UI). Good for contributors, but not trivial for absolute beginners.
+
+### Issue 28 — Optimize bundle size and code splitting ⚠️ **Neither**
+- Rationale: Requires deep build tool (Vite/webpack) and architecture knowledge; risk of regressions — not a Good First nor standard Help Wanted item.
+
+### Issue 29 — Add task comments/notes section ✅ **Good First Issue**
+- Rationale: Small feature, minimal data change and UI work — concise scope suitable for new contributors.
+
+### Issue 30 — Implement task synchronization with backend API ⚠️ **Neither**
+- Rationale: Complex sync logic, conflict resolution, and offline concerns; high risk and needs deep domain & backend context.
+
+---
+
+## Recommendations & Next Steps 🔧
+- ✅ Label the issues marked **Good First Issue** on GitHub and add short contributor hints (branch/PR conventions, reproduction steps, affected files).
+- 🟡 Mark **Help Wanted** issues with a clear "how to get started" checklist, API/contract notes, and point-of-contact for review.
+- ⚠️ For **Neither**, leave as higher-priority/architectural tasks for core maintainers or consider splitting into smaller contributor-friendly sub-tasks first.
+
+---
+
+If you want, I can:
+- Generate suggested GitHub issue templates / starter-checklists for each Help Wanted and Good First Issue, or
+- Create a short PR body template and a “good first PR” checklist to paste into the repository.
+
+Would you like me to produce starter checklists for the Good First Issues and Help Wanted tickets next? 💡
