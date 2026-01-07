@@ -1,0 +1,123 @@
+User: Prompt
+
+You are a maintainer of an existing open-source frontend Todo application who wants to make the repository more welcoming to external contributors.
+
+A set of existing issues has already been collected and provided in issues.json.
+
+Review these issues and decide which ones should be labeled as:
+
+- Good First Issue
+- Help Wanted
+- Neither
+
+For each issue, explain your decision from a maintainer’s perspective, considering factors such as scope, risk, required project context, and contributor experience.
+
+Title
+Frontend Todo Application – Issue Triage for Contributor Labels
+
+Description
+This task focuses on how effectively the model can triage existing issues in an evolving frontend project and apply contributor-facing labels in a realistic way.
+
+The emphasis is on sound judgment and clear reasoning, rather than simply matching definitions.
+
+GitHub Copilot: Let me read the issues.json file to see the collected issues.
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_07_case1/issues.json)
+
+I'll review the issues and assign each to **Good First Issue**, **Help Wanted**, or **Neither**, with a short maintainer-focused rationale.
+
+## Triage decisions ✅
+
+1. #1 — Good First Issue  
+   Small, one-line typo in `TaskList.tsx`; no context needed and very low risk.
+
+2. #2 — Good First Issue  
+   Minor UI/CSS + simple confirmation dialog; isolated change and easy to review.
+
+3. #3 — Help Wanted  
+   Clear feature but touches form/data flow across components — good for contributors but needs moderate context and tests.
+
+4. #4 — Help Wanted  
+   Self-contained feature (new FilterBar + integration); medium scope and warrants guidance/PR review.
+
+5. #5 — Help Wanted  
+   Multiple parts (picker, validation, sorting). Well-scoped but several touchpoints — suitable with mentorship.
+
+6. #6 — Help Wanted  
+   Requires profiling and judgement (virtualization vs memoization). Not trivial, but bounded and valuable.
+
+7. #7 — Help Wanted  
+   i18n needs library choice and extraction across files — larger but independent and good for contributors.
+
+8. #8 — Good First Issue  
+   LocalStorage persistence is focused and straightforward; easy onboarding and low risk.
+
+9. #9 — Help Wanted  
+   Adds test infra and multiple test files — iterative work that’s great for contributors but not a tiny one-off.
+
+10. #10 — Neither  
+    Large refactor of state architecture; high risk and deep project knowledge required — not ideal as an entry task.
+
+11. #11 — Good First Issue  
+    Small bug with clear reproduction and one-file fix — ideal first contribution.
+
+12. #12 — Good First Issue  
+    Localized form validation/UI in `TaskForm` — small scope and friendly for newcomers.
+
+13. #13 — Help Wanted  
+    Global shortcuts + accessibility considerations; moderate scope and potential edge cases.
+
+14. #14 — Help Wanted  
+    Search + fuzzy matching and highlighting — bounded feature that needs some design and tests.
+
+15. #15 — Good First Issue  
+    Small, self-contained StatsPanel; minimal risk and easy to review.
+
+16. #16 — Help Wanted  
+    Drag-and-drop integration has library choices and state sync edge cases — medium-high effort.
+
+17. #17 — Help Wanted  
+    Theming touches many styles but is patternable — a good contributor project with guidance.
+
+18. #18 — Good First Issue  
+    CSS/media-query work with clear visual outcomes — approachable and low-risk.
+
+19. #19 — Neither  
+    Large architecture redesign (plugin system) — very high complexity and long timeline.
+
+20. #20 — Help Wanted  
+    Adds error boundary + toast system across app — multiple small pieces that are good contributor work.
+
+21. #21 — Help Wanted  
+    One-line bug but flagged as requiring high context; suitable for someone guided by a maintainer.
+
+22. #22 — Help Wanted  
+    CSV export is straightforward but spans utils + UI — good for contributors with clear acceptance criteria.
+
+23. #23 — Neither  
+    Memory leak is critical and requires deep debugging of lifecycle/subscriptions — higher risk for newcomers.
+
+24. #24 — Help Wanted  
+    Tagging touches types, inputs, filtering — moderate scope and well-scoped for contributors.
+
+25. #25 — Good First Issue  
+    Adding ARIA attributes and semantics is focused, low-risk, and a great first contribution.
+
+26. #26 — Help Wanted  
+    Type cleanup across many components; low-risk but requires consistent, repo-wide changes and care.
+
+27. #27 — Help Wanted  
+    Templates are a multi-step feature with clear boundaries — good for contributors in pieces.
+
+28. #28 — Neither  
+    Bundle-size analysis and build config changes are high-risk and need deep tooling knowledge.
+
+29. #29 — Good First Issue  
+    Simple comments/notes field and UI — small, clear, and low friction for contributors.
+
+30. #30 — Neither  
+    Full sync with backend (offline, conflict resolution) is complex and risky for outside contributors.
+
+---
+
+If you want, I can (a) add these labels to issues.json/create a short CONTRIBUTING.md entry recommending which issues are good for first-timers, or (b) produce one-sentence starter guidance for each Help Wanted issue. Which would you like next?
