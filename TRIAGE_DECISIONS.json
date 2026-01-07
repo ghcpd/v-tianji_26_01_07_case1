@@ -1,0 +1,441 @@
+{
+  "triageMetadata": {
+    "totalIssues": 30,
+    "goodFirstIssue": 7,
+    "helpWanted": 14,
+    "neither": 9,
+    "triageDate": "2026-01-07",
+    "purpose": "Contributor-facing issue labels for open source engagement"
+  },
+  "triageDecisions": [
+    {
+      "id": 1,
+      "title": "Fix typo in task list",
+      "recommendedLabel": "good-first-issue",
+      "rationale": "Trivial documentation fix with zero risk. Perfect entry point for learning PR workflow.",
+      "keyFactors": {
+        "scope": "minimal",
+        "risk": "none",
+        "contextRequired": false,
+        "effort": "5 min",
+        "learningValue": "high"
+      }
+    },
+    {
+      "id": 2,
+      "title": "Improve delete button styling and interaction",
+      "recommendedLabel": "good-first-issue",
+      "rationale": "Well-defined CSS and event handling isolated to one component. Minimal risk of side effects.",
+      "keyFactors": {
+        "scope": "small",
+        "risk": "minimal",
+        "contextRequired": false,
+        "effort": "15-30 min",
+        "learningValue": "high"
+      }
+    },
+    {
+      "id": 3,
+      "title": "Add task description field display and editing",
+      "recommendedLabel": "help-wanted",
+      "rationale": "Medium scope with clear boundaries. Good intermediate task for learning component data flow.",
+      "keyFactors": {
+        "scope": "medium",
+        "risk": "low-medium",
+        "contextRequired": "low",
+        "effort": "1-2 hours",
+        "learningValue": "high"
+      }
+    },
+    {
+      "id": 4,
+      "title": "Implement task filtering (by priority, completion status)",
+      "recommendedLabel": "help-wanted",
+      "rationale": "Self-contained module with clear feature boundaries. Requires understanding task state but implementation is systematic.",
+      "keyFactors": {
+        "scope": "medium",
+        "risk": "medium",
+        "contextRequired": "medium",
+        "effort": "2-3 hours",
+        "learningValue": "high"
+      }
+    },
+    {
+      "id": 5,
+      "title": "Add task due date functionality",
+      "recommendedLabel": "help-wanted",
+      "rationale": "Multiple components but each part has clear inputs/outputs. Good for learning type system impact across components.",
+      "keyFactors": {
+        "scope": "medium-high",
+        "risk": "medium",
+        "contextRequired": "medium",
+        "effort": "3-4 hours",
+        "learningValue": "high"
+      }
+    },
+    {
+      "id": 6,
+      "title": "Optimize task list rendering performance",
+      "recommendedLabel": "help-wanted",
+      "rationale": "Targeted optimization with clear goals. Good for learning React performance patterns.",
+      "keyFactors": {
+        "scope": "medium",
+        "risk": "medium",
+        "contextRequired": "medium",
+        "effort": "2-3 hours",
+        "learningValue": "high"
+      }
+    },
+    {
+      "id": 7,
+      "title": "Add internationalization support (i18n)",
+      "recommendedLabel": "help-wanted",
+      "rationale": "Large in scope but highly systematic pattern. No architectural changes needed.",
+      "keyFactors": {
+        "scope": "medium",
+        "risk": "low",
+        "contextRequired": "low",
+        "effort": "4-6 hours",
+        "learningValue": "medium"
+      }
+    },
+    {
+      "id": 8,
+      "title": "Implement data persistence (LocalStorage)",
+      "recommendedLabel": "help-wanted",
+      "rationale": "Small, self-contained feature with straightforward API. Could be good-first-issue but marked conservative.",
+      "keyFactors": {
+        "scope": "small-medium",
+        "risk": "low",
+        "contextRequired": "low",
+        "effort": "1-2 hours",
+        "learningValue": "high"
+      }
+    },
+    {
+      "id": 9,
+      "title": "Add unit test coverage",
+      "recommendedLabel": "help-wanted",
+      "rationale": "Large scope but valuable. Each component's tests are independent. Requires testing expertise.",
+      "keyFactors": {
+        "scope": "medium",
+        "risk": "medium",
+        "contextRequired": "low",
+        "effort": "4-6 hours",
+        "learningValue": "high"
+      }
+    },
+    {
+      "id": 10,
+      "title": "Refactor state management: migrate from useState to Context API",
+      "recommendedLabel": "neither",
+      "rationale": "High-risk refactoring of core architecture. Affects entire codebase. Requires maintainer oversight.",
+      "keyFactors": {
+        "scope": "very-large",
+        "risk": "very-high",
+        "contextRequired": "very-high",
+        "effort": "4-6 hours",
+        "rationale": "Architectural decision, not suitable for external contributors"
+      }
+    },
+    {
+      "id": 11,
+      "title": "Fix priority display color issue",
+      "recommendedLabel": "good-first-issue",
+      "rationale": "Localized bug with clear reproduction steps. Great debugging exercise for beginners.",
+      "keyFactors": {
+        "scope": "minimal",
+        "risk": "low",
+        "contextRequired": false,
+        "effort": "10 min",
+        "learningValue": "high"
+      }
+    },
+    {
+      "id": 12,
+      "title": "Improve form validation and error messages",
+      "recommendedLabel": "good-first-issue",
+      "rationale": "Self-contained component modification. Teaches form handling and validation patterns.",
+      "keyFactors": {
+        "scope": "small",
+        "risk": "low",
+        "contextRequired": false,
+        "effort": "30 min - 1 hour",
+        "learningValue": "high"
+      }
+    },
+    {
+      "id": 13,
+      "title": "Add keyboard shortcut support",
+      "recommendedLabel": "help-wanted",
+      "rationale": "Advanced React patterns with accessibility considerations. Good for intermediate developers.",
+      "keyFactors": {
+        "scope": "medium",
+        "risk": "medium",
+        "contextRequired": "medium",
+        "effort": "2-3 hours",
+        "learningValue": "high"
+      }
+    },
+    {
+      "id": 14,
+      "title": "Implement task search functionality",
+      "recommendedLabel": "help-wanted",
+      "rationale": "Moderate complexity, self-contained feature. Good for learning utility functions and components.",
+      "keyFactors": {
+        "scope": "medium",
+        "risk": "low",
+        "contextRequired": "low",
+        "effort": "2-3 hours",
+        "learningValue": "high"
+      }
+    },
+    {
+      "id": 15,
+      "title": "Add task statistics panel",
+      "recommendedLabel": "good-first-issue",
+      "rationale": "New component with minimal integration. Display-only logic with no state mutations.",
+      "keyFactors": {
+        "scope": "small",
+        "risk": "very-low",
+        "contextRequired": "low",
+        "effort": "1-2 hours",
+        "learningValue": "high"
+      }
+    },
+    {
+      "id": 16,
+      "title": "Implement drag-and-drop sorting",
+      "recommendedLabel": "help-wanted",
+      "rationale": "Intermediate-level feature requiring library integration. Clear feature boundaries.",
+      "keyFactors": {
+        "scope": "medium-high",
+        "risk": "medium",
+        "contextRequired": "medium",
+        "effort": "3-4 hours",
+        "learningValue": "high"
+      }
+    },
+    {
+      "id": 17,
+      "title": "Add dark theme support",
+      "recommendedLabel": "help-wanted",
+      "rationale": "Large scope but very systematic pattern with CSS variables. Minimal functional risk.",
+      "keyFactors": {
+        "scope": "medium",
+        "risk": "low",
+        "contextRequired": "low",
+        "effort": "3-4 hours",
+        "learningValue": "medium"
+      }
+    },
+    {
+      "id": 18,
+      "title": "Optimize mobile responsive layout",
+      "recommendedLabel": "good-first-issue",
+      "rationale": "Pure CSS/layout work. No React expertise required. Perfect for frontend/CSS specialists.",
+      "keyFactors": {
+        "scope": "small-medium",
+        "risk": "low",
+        "contextRequired": false,
+        "effort": "2-3 hours",
+        "learningValue": "medium"
+      }
+    },
+    {
+      "id": 19,
+      "title": "Refactor core architecture: implement plugin system",
+      "recommendedLabel": "neither",
+      "rationale": "Massive architectural refactor. Requires design vision alignment. Only for architects.",
+      "keyFactors": {
+        "scope": "extremely-large",
+        "risk": "very-high",
+        "contextRequired": "very-high",
+        "effort": "1-2 weeks",
+        "rationale": "Project architect decision only"
+      }
+    },
+    {
+      "id": 20,
+      "title": "Improve error handling and user feedback",
+      "recommendedLabel": "help-wanted",
+      "rationale": "Multiple new components with moderate complexity. Improves code robustness.",
+      "keyFactors": {
+        "scope": "medium",
+        "risk": "medium",
+        "contextRequired": "medium",
+        "effort": "2-3 hours",
+        "learningValue": "high"
+      }
+    },
+    {
+      "id": 21,
+      "title": "Update task completion status logic",
+      "recommendedLabel": "neither",
+      "rationale": "Despite small scope, high context required. Bug requires deep understanding of state flow.",
+      "keyFactors": {
+        "scope": "minimal",
+        "risk": "medium",
+        "contextRequired": "high",
+        "effort": "15 min",
+        "rationale": "High context requirement unsuitable for new contributors"
+      }
+    },
+    {
+      "id": 22,
+      "title": "Add task export to CSV functionality",
+      "recommendedLabel": "help-wanted",
+      "rationale": "Three clear sub-tasks. Good for learning utility design and file handling.",
+      "keyFactors": {
+        "scope": "medium",
+        "risk": "low",
+        "contextRequired": "low",
+        "effort": "2-3 hours",
+        "learningValue": "medium"
+      }
+    },
+    {
+      "id": 23,
+      "title": "Fix memory leak in task list component",
+      "recommendedLabel": "neither",
+      "rationale": "Critical bug requiring careful testing. High risk of incomplete fixes. Better for maintainers.",
+      "keyFactors": {
+        "scope": "small",
+        "risk": "high",
+        "contextRequired": "high",
+        "effort": "1 hour",
+        "rationale": "Memory leaks require expert-level debugging"
+      }
+    },
+    {
+      "id": 24,
+      "title": "Add task tags/categories feature",
+      "recommendedLabel": "neither",
+      "rationale": "Bridges medium and complex. Type modifications + multiple components increase integration risk.",
+      "keyFactors": {
+        "scope": "medium-high",
+        "risk": "medium-high",
+        "contextRequired": "medium",
+        "effort": "4-5 hours",
+        "rationale": "Higher risk than typical help-wanted issues"
+      }
+    },
+    {
+      "id": 25,
+      "title": "Improve accessibility for screen readers",
+      "recommendedLabel": "help-wanted",
+      "rationale": "Systematic work across files but repetitive pattern. Requires accessibility expertise.",
+      "keyFactors": {
+        "scope": "medium",
+        "risk": "low",
+        "contextRequired": "medium",
+        "effort": "2-3 hours",
+        "learningValue": "high"
+      }
+    },
+    {
+      "id": 26,
+      "title": "Refactor component prop types to use TypeScript interfaces",
+      "recommendedLabel": "neither",
+      "rationale": "Widespread type changes can cascade. High context and TypeScript expertise required.",
+      "keyFactors": {
+        "scope": "large",
+        "risk": "high",
+        "contextRequired": "high",
+        "effort": "1-2 hours",
+        "rationale": "Type refactoring risks are high despite simple changes"
+      }
+    },
+    {
+      "id": 27,
+      "title": "Add task templates feature",
+      "recommendedLabel": "help-wanted",
+      "rationale": "Medium scope with clear separation of concerns. Good practice with state management.",
+      "keyFactors": {
+        "scope": "medium",
+        "risk": "low",
+        "contextRequired": "low",
+        "effort": "3-4 hours",
+        "learningValue": "high"
+      }
+    },
+    {
+      "id": 28,
+      "title": "Optimize bundle size and code splitting",
+      "recommendedLabel": "neither",
+      "rationale": "Very high risk. Requires build configuration expertise and thorough testing.",
+      "keyFactors": {
+        "scope": "large",
+        "risk": "very-high",
+        "contextRequired": "very-high",
+        "effort": "1-2 days",
+        "rationale": "Bundle optimization affects entire build and can break functionality"
+      }
+    },
+    {
+      "id": 29,
+      "title": "Add task comments/notes section",
+      "recommendedLabel": "good-first-issue",
+      "rationale": "Simple textarea field with straightforward data storage. Touches multiple files but each change is obvious.",
+      "keyFactors": {
+        "scope": "small",
+        "risk": "low",
+        "contextRequired": "medium",
+        "effort": "1 hour",
+        "learningValue": "high"
+      }
+    },
+    {
+      "id": 30,
+      "title": "Implement task synchronization with backend API",
+      "recommendedLabel": "neither",
+      "rationale": "Massive feature with complex sync logic, conflict resolution, and edge cases.",
+      "keyFactors": {
+        "scope": "extremely-large",
+        "risk": "very-high",
+        "contextRequired": "very-high",
+        "effort": "1-2 weeks",
+        "rationale": "Major architectural feature, requires close team collaboration"
+      }
+    }
+  ],
+  "labelRecommendations": {
+    "good-first-issue": {
+      "count": 7,
+      "issueIds": [1, 2, 11, 12, 15, 18, 29],
+      "purpose": "Ideal for newcomers to learn PR workflow and contribute value",
+      "criteria": [
+        "Scope is small and well-defined",
+        "Risk of breaking things is minimal",
+        "Little to no project context required",
+        "Can be completed in under 2 hours",
+        "High learning value for new developers"
+      ]
+    },
+    "help-wanted": {
+      "count": 14,
+      "issueIds": [3, 4, 5, 6, 7, 8, 9, 13, 14, 16, 17, 20, 22, 25, 27],
+      "purpose": "Community contributions that add value and provide growth opportunities",
+      "criteria": [
+        "Scope is medium, with clear boundaries",
+        "Low to medium risk of unintended side effects",
+        "Systematic implementation approach",
+        "Requires some project knowledge but nothing highly specialized",
+        "Usually takes 1-6 hours"
+      ]
+    },
+    "neither": {
+      "count": 9,
+      "issueIds": [10, 19, 21, 23, 24, 26, 28, 30],
+      "purpose": "Maintainer responsibilities or awaiting architectural decisions",
+      "criteria": [
+        "Core architectural decisions or refactoring",
+        "High context requirements (deep project knowledge)",
+        "High risk of introducing bugs or breaking changes",
+        "Critical bugs requiring expert debugging",
+        "Features requiring team discussion and design",
+        "Very large scope (1+ days of work)"
+      ]
+    }
+  }
+}
