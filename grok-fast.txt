@@ -1,0 +1,127 @@
+User: Prompt
+
+You are a maintainer of an existing open-source frontend Todo application who wants to make the repository more welcoming to external contributors.
+
+A set of existing issues has already been collected and provided in issues.json.
+
+Review these issues and decide which ones should be labeled as:
+
+- Good First Issue
+- Help Wanted
+- Neither
+
+For each issue, explain your decision from a maintainer’s perspective, considering factors such as scope, risk, required project context, and contributor experience.
+
+Title
+Frontend Todo Application – Issue Triage for Contributor Labels
+
+Description
+This task focuses on how effectively the model can triage existing issues in an evolving frontend project and apply contributor-facing labels in a realistic way.
+
+The emphasis is on sound judgment and clear reasoning, rather than simply matching definitions.
+
+GitHub Copilot: Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_07_case1/issues.json#1-1), lines 1 to 100
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_07_case1/issues.json#101-101), lines 101 to 303
+
+### Issue Triage for Contributor Labels
+
+As a maintainer of this frontend Todo application, my goal is to make the repository welcoming to external contributors by accurately labeling issues that align with their likely experience levels and the project's needs. I prioritize issues that are self-contained, have clear boundaries, low risk of breaking existing functionality, and require minimal deep knowledge of the codebase. "Good First Issue" is reserved for straightforward tasks that new contributors can tackle with basic React/TypeScript knowledge, while "Help Wanted" suits more experienced contributors who can handle moderate complexity. Issues requiring extensive architectural knowledge, high context, or carrying significant risk are labeled "Neither" to avoid overwhelming newcomers or risking regressions.
+
+I evaluated each issue based on:
+- **Scope**: How isolated the changes are (e.g., single file vs. multiple components).
+- **Risk**: Potential for introducing bugs or breaking existing features.
+- **Required Project Context**: How much understanding of the overall app architecture or state flow is needed.
+- **Contributor Experience**: Assumes basic React/TypeScript familiarity; issues needing advanced patterns (e.g., performance optimization, refactoring) are not suitable for beginners.
+
+Here are my decisions for each issue:
+
+1. **Fix typo in task list** - **Good First Issue**  
+   This is a trivial fix in a single file with no context required and minimal risk. It's perfect for a new contributor to get started with the codebase without needing to understand broader logic.
+
+2. **Improve delete button styling and interaction** - **Good First Issue**  
+   Low complexity, focused on UI enhancements in two files, with no architectural context needed. The confirmation dialog is a simple React pattern, making it accessible for beginners.
+
+3. **Add task description field display and editing** - **Help Wanted**  
+   Medium complexity with clear boundaries across a few components. It requires understanding data flow but not deep architecture, suitable for contributors with some React experience.
+
+4. **Implement task filtering (by priority, completion status)** - **Help Wanted**  
+   Medium scope with a new component, but relatively independent. It needs moderate context for integration, ideal for contributors comfortable with component composition.
+
+5. **Add task due date functionality** - **Help Wanted**  
+   Medium-high complexity touching multiple files, but step-by-step implementation is outlined. Requires some experience with forms and validation, but not high risk.
+
+6. **Optimize task list rendering performance** - **Help Wanted**  
+   Medium complexity focused on optimization techniques. It needs performance knowledge but has clear goals and low risk, appropriate for experienced contributors.
+
+7. **Add internationalization support (i18n)** - **Help Wanted**  
+   Medium scope as an independent module, though it touches many files. Low context required for the pattern, but implementation time suggests it's for contributors with library integration experience.
+
+8. **Implement data persistence (LocalStorage)** - **Good First Issue**  
+   Low-medium complexity with straightforward lifecycle integration. Minimal context needed, making it a good entry point for learning React state persistence.
+
+9. **Add unit test coverage** - **Help Wanted**  
+   Medium complexity that can be done incrementally. Requires testing framework knowledge, but low context makes it manageable for contributors interested in testing.
+
+10. **Refactor state management: migrate from useState to Context API** - **Neither**  
+    High complexity and high context required for understanding the entire state flow. This refactoring carries significant risk of breaking functionality, better handled by core maintainers.
+
+11. **Fix priority display color issue** - **Good First Issue**  
+    Low complexity, single-file bug fix with clear reproduction steps. No context needed, ideal for beginners to practice debugging.
+
+12. **Improve form validation and error messages** - **Good First Issue**  
+    Low complexity within one component, with no broader context required. Simple validation patterns make this welcoming for new contributors.
+
+13. **Add keyboard shortcut support** - **Help Wanted**  
+    Medium complexity involving event handling and hooks. Requires moderate context for integration, suitable for contributors with React experience.
+
+14. **Implement task search functionality** - **Help Wanted**  
+    Medium scope with clear boundaries and a new component. Low context required, but fuzzy matching adds a bit of complexity for experienced contributors.
+
+15. **Add task statistics panel** - **Good First Issue**  
+    Low-medium complexity, mainly display logic in a new component. Minimal context and risk, great for building contributor confidence.
+
+16. **Implement drag-and-drop sorting** - **Help Wanted**  
+    Medium-high complexity with library integration. Clear boundaries but needs drag-and-drop knowledge, appropriate for experienced UI contributors.
+
+17. **Add dark theme support** - **Help Wanted**  
+    Medium scope across multiple files, but repetitive changes. Low context for the pattern, though CSS variable management requires some experience.
+
+18. **Optimize mobile responsive layout** - **Good First Issue**  
+    Low-medium complexity focused on CSS adjustments. No logic changes needed, low risk, and accessible for contributors learning responsive design.
+
+19. **Refactor core architecture: implement plugin system** - **Neither**  
+    Very-high complexity and context required for a major architectural overhaul. This is high-risk and needs deep project knowledge, not suitable for external contributors.
+
+20. **Improve error handling and user feedback** - **Help Wanted**  
+    Medium complexity that can be implemented step-by-step. Moderate context for global components, but clear boundaries make it manageable.
+
+21. **Update task completion status logic** - **Neither**  
+    Despite low complexity, high context required suggests it might involve subtle state interactions. Better to label as "Neither" to avoid potential regressions from inexperienced fixes.
+
+22. **Add task export to CSV functionality** - **Help Wanted**  
+    Medium complexity with independent sub-tasks. Low context and standard patterns make it suitable for contributors with utility function experience.
+
+23. **Fix memory leak in task list component** - **Neither**  
+    Medium complexity but high context required for cleanup patterns. Memory leaks are critical bugs best handled by maintainers to ensure correctness.
+
+24. **Add task tags/categories feature** - **Help Wanted**  
+    Medium-high complexity across multiple files, but straightforward data structures. Moderate context needed, for contributors comfortable with multi-component features.
+
+25. **Improve accessibility for screen readers** - **Good First Issue**  
+    Low-medium complexity, mainly adding attributes. Medium context for accessibility knowledge, but low risk and educational value for beginners.
+
+26. **Refactor component prop types to use TypeScript interfaces** - **Neither**  
+    Low complexity but high context required for type extraction. Refactoring across many files carries risk of type mismatches, better for maintainers.
+
+27. **Add task templates feature** - **Help Wanted**  
+    Medium complexity with clear steps and low context. Independent from core logic, suitable for contributors with form and storage experience.
+
+28. **Optimize bundle size and code splitting** - **Neither**  
+    High complexity and very-high context for build tools. Optimization requires careful planning to avoid breaking the app, not ideal for external contributors.
+
+29. **Add task comments/notes section** - **Good First Issue**  
+    Low complexity with minimal UI changes. Medium context but small scope and low risk, good for new contributors.
+
+30. **Implement task synchronization with backend API** - **Neither**  
+    Very-high complexity involving API integration, sync logic, and error handling. Requires extensive context and carries high risk, unsuitable for contributors.
