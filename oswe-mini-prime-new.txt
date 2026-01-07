@@ -1,0 +1,179 @@
+User: Prompt
+
+You are a maintainer of an existing open-source frontend Todo application who wants to make the repository more welcoming to external contributors.
+
+A set of existing issues has already been collected and provided in issues.json.
+
+Review these issues and decide which ones should be labeled as:
+
+- Good First Issue
+- Help Wanted
+- Neither
+
+For each issue, explain your decision from a maintainer’s perspective, considering factors such as scope, risk, required project context, and contributor experience.
+
+Title
+Frontend Todo Application – Issue Triage for Contributor Labels
+
+Description
+This task focuses on how effectively the model can triage existing issues in an evolving frontend project and apply contributor-facing labels in a realistic way.
+
+The emphasis is on sound judgment and clear reasoning, rather than simply matching definitions.
+
+GitHub Copilot: Proceeding to read the existing issues so I can triage them and label each appropriately. I'll fetch issues.json now.
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_07_case1/issues.json)
+
+Perfect! I’ve finished triaging all 30 issues and assigned labels; next I’ll summarize each decision with a brief maintainer rationale.## Frontend Todo App — Issue Triage ✅
+
+Below are my labeling recommendations (Good First Issue, Help Wanted, or Neither) with a short maintainer rationale for each issue.
+
+---
+
+### Good First Issue ✅
+These are small, low-risk, self-contained tasks ideal for new contributors.
+
+- **#1 — Fix typo in task list**  
+  *Label:* **Good First Issue**  
+  *Rationale:* Single-line change, no context required, minimal risk and quick to review.
+
+- **#2 — Improve delete button styling and interaction**  
+  *Label:* **Good First Issue**  
+  *Rationale:* Small UI/CSS + simple confirmation logic; easy to implement and test.
+
+- **#8 — Implement data persistence (LocalStorage)**  
+  *Label:* **Good First Issue**  
+  *Rationale:* Clear, limited scope (utils + App integration), low risk and highly educational.
+
+- **#11 — Fix priority display color issue**  
+  *Label:* **Good First Issue**  
+  *Rationale:* Reproducible one-off bug with straightforward fix and low impact.
+
+- **#12 — Improve form validation and error messages**  
+  *Label:* **Good First Issue**  
+  *Rationale:* Local to `TaskForm`, small scope, easy to validate with unit or manual tests.
+
+- **#15 — Add task statistics panel**  
+  *Label:* **Good First Issue**  
+  *Rationale:* Small, display-only component with clear inputs/outputs; low risk.
+
+- **#18 — Optimize mobile responsive layout**  
+  *Label:* **Good First Issue**  
+  *Rationale:* Mostly CSS changes and media queries; limited scope and safe to iterate on.
+
+- **#22 — Add task export to CSV functionality**  
+  *Label:* **Good First Issue**  
+  *Rationale:* Self-contained utility + simple UI; well-scoped and easy to review.
+
+- **#25 — Improve accessibility for screen readers**  
+  *Label:* **Good First Issue**  
+  *Rationale:* Attribute and semantic HTML improvements across components — incremental and non-invasive.
+
+- **#29 — Add task comments/notes section**  
+  *Label:* **Good First Issue**  
+  *Rationale:* Small data + textarea UI change; clear and low-risk.
+
+---
+
+### Help Wanted 🙏
+Good tasks for contributors with some familiarity with React/project conventions — medium scope or requiring modest context.
+
+- **#3 — Add task description field display and editing**  
+  *Label:* **Help Wanted**  
+  *Rationale:* Involves data flow across multiple components (Form → List) and state handling.
+
+- **#4 — Implement task filtering (by priority, completion status)**  
+  *Label:* **Help Wanted**  
+  *Rationale:* Needs component and App integration; depends on existing state patterns.
+
+- **#5 — Add task due date functionality**  
+  *Label:* **Help Wanted**  
+  *Rationale:* Multiple parts (input, validation, display, sorting) — more than a trivial change.
+
+- **#6 — Optimize task list rendering performance**  
+  *Label:* **Help Wanted**  
+  *Rationale:* Requires diagnosing bottlenecks and applying appropriate optimizations (memoization/virtualization).
+
+- **#7 — Add internationalization support (i18n)**  
+  *Label:* **Help Wanted**  
+  *Rationale:* Independent module but involves extracting strings and adding infra; good for contributors comfortable with libraries.
+
+- **#9 — Add unit test coverage**  
+  *Label:* **Help Wanted**  
+  *Rationale:* Large but fragmentable; ideal for multiple contributors to pick component-level tasks.
+
+- **#13 — Add keyboard shortcut support**  
+  *Label:* **Help Wanted**  
+  *Rationale:* Involves app-level event handling and accessibility concerns; needs careful implementation.
+
+- **#14 — Implement task search functionality**  
+  *Label:* **Help Wanted**  
+  *Rationale:* Clear scope but requires implementing search logic and UI integration.
+
+- **#16 — Implement drag-and-drop sorting**  
+  *Label:* **Help Wanted**  
+  *Rationale:* Requires integrating an external DnD library and updating ordering logic; medium complexity.
+
+- **#17 — Add dark theme support**  
+  *Label:* **Help Wanted**  
+  *Rationale:* Cross-cutting but can be done incrementally (Context + CSS vars + toggle).
+
+- **#20 — Improve error handling and user feedback**  
+  *Label:* **Help Wanted**  
+  *Rationale:* Consists of several independent sub-tasks (error boundary, toasts) and is medium risk.
+
+- **#21 — Update task completion status logic**  
+  *Label:* **Help Wanted**  
+  *Rationale:* Simple symptom but marked as requiring project context; good for contributors with some familiarity.
+
+- **#23 — Fix memory leak in task list component**  
+  *Label:* **Help Wanted**  
+  *Rationale:* Important bug requiring careful debugging and understanding of lifecycles; suitable for intermediate contributors.
+
+- **#24 — Add task tags/categories feature**  
+  *Label:* **Help Wanted**  
+  *Rationale:* Multi-file feature with clear steps; moderate complexity and state updates.
+
+- **#26 — Refactor component prop types to use TypeScript interfaces**  
+  *Label:* **Help Wanted**  
+  *Rationale:* Low-risk refactor but touches many files and requires knowledge of the codebase.
+
+- **#27 — Add task templates feature**  
+  *Label:* **Help Wanted**  
+  *Rationale:* Multi-step feature with localStorage integration — good for contributors comfortable with the app flow.
+
+---
+
+### Neither ⚠️
+Too large, risky, or requiring deep architectural knowledge — not suitable for labeling as beginner-friendly or just “help wanted” without significant maintainers’ involvement.
+
+- **#10 — Refactor state management: migrate from useState to Context API**  
+  *Label:* **Neither**  
+  *Rationale:* High-risk refactor affecting core logic; needs design discussion and careful migration.
+
+- **#19 — Refactor core architecture: implement plugin system**  
+  *Label:* **Neither**  
+  *Rationale:* Large architectural work (weeks) with high impact and design complexity — not suitable as a contributor-first task.
+
+- **#28 — Optimize bundle size and code splitting**  
+  *Label:* **Neither**  
+  *Rationale:* Tooling-heavy, potentially breaking optimizations — requires deep knowledge of build tooling.
+
+- **#30 — Implement task synchronization with backend API**  
+  *Label:* **Neither**  
+  *Rationale:* Very high complexity (sync, conflicts, offline) and significant architecture and backend coordination required.
+
+---
+
+## Recommendations & Next Steps 💡
+- Mark the **Good First Issue** items with a descriptive onboarding checklist (repro steps, suggested files, testing notes) to help first-time contributors succeed. ✅  
+- For **Help Wanted** tasks, add suggested sub-tasks and points of contact (labels like `needs-design`, `needs-review`) and consider pairing contributors with maintainers for the first change. 🙏  
+- For **Neither**, open design RFCs or spike issues to break them into smaller, reviewable sub-issues before asking for external help. ⚠️
+
+---
+
+If you want, I can:
+- Generate ready-to-use issue templates/checklists for the **Good First Issue** items, or
+- Create a short CONTRIBUTING.md section describing how contributors should pick and work on Help Wanted tasks.
+
+Which would you like me to do next?
