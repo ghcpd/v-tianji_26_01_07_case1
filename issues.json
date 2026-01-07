@@ -1,0 +1,302 @@
+[
+  {
+    "id": 1,
+    "title": "Fix typo in task list",
+    "description": "In TaskList.tsx line 15, there's a typo in the English comment. It should be 'No tasks' instead of 'No taks'. This is a simple fix that only requires changing one line of code.",
+    "labels": ["bug", "documentation"],
+    "complexity": "low",
+    "files": ["src/components/TaskList.tsx"],
+    "contextRequired": false,
+    "estimatedTime": "5 minutes"
+  },
+  {
+    "id": 2,
+    "title": "Improve delete button styling and interaction",
+    "description": "The current delete button styling is basic. We'd like to add hover effects and a confirmation prompt. This requires modifying TaskItem.css and TaskItem.tsx to add a simple confirmation dialog. This task doesn't require understanding the overall architecture, just basic React event handling and CSS.",
+    "labels": ["enhancement", "ui"],
+    "complexity": "low",
+    "files": ["src/components/TaskItem.tsx", "src/components/TaskItem.css"],
+    "contextRequired": false,
+    "estimatedTime": "15-30 minutes"
+  },
+  {
+    "id": 3,
+    "title": "Add task description field display and editing",
+    "description": "The Task type already has a description field, but it's not shown or editable in the UI. Need to: 1) Add a description input field in TaskForm 2) Display description in TaskItem (with optional expand/collapse) 3) Ensure data flow is correct. This task requires understanding component data flow, but boundaries are clear and doesn't require modifying core logic.",
+    "labels": ["feature", "ui"],
+    "complexity": "medium",
+    "files": ["src/components/TaskForm.tsx", "src/components/TaskItem.tsx", "src/App.tsx"],
+    "contextRequired": "low",
+    "estimatedTime": "1-2 hours"
+  },
+  {
+    "id": 4,
+    "title": "Implement task filtering (by priority, completion status)",
+    "description": "Users want to filter tasks, e.g., view only high-priority tasks or only incomplete tasks. Need to add a FilterBar component, integrate it in App.tsx, and modify TaskList display logic. This feature is relatively independent and can be implemented as a complete module.",
+    "labels": ["feature"],
+    "complexity": "medium",
+    "files": ["src/components/FilterBar.tsx", "src/App.tsx", "src/components/TaskList.tsx"],
+    "contextRequired": "medium",
+    "estimatedTime": "2-3 hours"
+  },
+  {
+    "id": 5,
+    "title": "Add task due date functionality",
+    "description": "Implement complete due date functionality: 1) Add date picker in TaskForm 2) Display date and overdue warnings in TaskItem 3) Add date validation logic 4) Implement date-based sorting. This task involves multiple components, but each part has clear inputs/outputs and can be implemented step by step.",
+    "labels": ["feature"],
+    "complexity": "medium-high",
+    "files": ["src/types.ts", "src/components/TaskForm.tsx", "src/components/TaskItem.tsx", "src/App.tsx"],
+    "contextRequired": "medium",
+    "estimatedTime": "3-4 hours"
+  },
+  {
+    "id": 6,
+    "title": "Optimize task list rendering performance",
+    "description": "When there are many tasks (>100), list rendering may have performance issues. Need to implement virtual scrolling or use React.memo for optimization. Requires analyzing current rendering bottlenecks and choosing the appropriate optimization approach. This task requires some performance optimization experience, but the optimization goals are clear.",
+    "labels": ["performance", "optimization"],
+    "complexity": "medium",
+    "files": ["src/components/TaskList.tsx", "src/components/TaskItem.tsx"],
+    "contextRequired": "medium",
+    "estimatedTime": "2-3 hours"
+  },
+  {
+    "id": 7,
+    "title": "Add internationalization support (i18n)",
+    "description": "The project currently only has Chinese interface, we'd like to support multiple languages. Need to: 1) Choose and integrate an i18n library (e.g., react-i18next) 2) Extract all text to translation files 3) Add language switching functionality 4) Support at least English and Chinese. This is a relatively independent feature module with clear boundaries, but requires handling all text content.",
+    "labels": ["feature", "i18n"],
+    "complexity": "medium",
+    "files": ["src/**/*.tsx", "src/locales/"],
+    "contextRequired": "low",
+    "estimatedTime": "4-6 hours"
+  },
+  {
+    "id": 8,
+    "title": "Implement data persistence (LocalStorage)",
+    "description": "Current task data is lost on page refresh. Need to implement LocalStorage persistence: 1) Create utils/storage.ts utility functions 2) Integrate save/load logic in App.tsx 3) Handle data migration and error cases. This task requires understanding React lifecycle and data flow, but implementation is relatively straightforward.",
+    "labels": ["feature", "storage"],
+    "complexity": "low-medium",
+    "files": ["src/utils/storage.ts", "src/App.tsx"],
+    "contextRequired": "low",
+    "estimatedTime": "1-2 hours"
+  },
+  {
+    "id": 9,
+    "title": "Add unit test coverage",
+    "description": "The project currently has no tests. We'd like to add unit tests. Need to: 1) Configure testing framework (Jest + React Testing Library) 2) Write test cases for core components 3) Ensure test coverage >80%. This is a task that can be progressed step by step, with each component's tests being relatively independent.",
+    "labels": ["testing"],
+    "complexity": "medium",
+    "files": ["src/**/*.test.tsx"],
+    "contextRequired": "low",
+    "estimatedTime": "4-6 hours"
+  },
+  {
+    "id": 10,
+    "title": "Refactor state management: migrate from useState to Context API",
+    "description": "Currently using useState for task state management, which may become complex as features grow. Need to refactor to Context API: 1) Create TaskContext 2) Implement reducer pattern 3) Migrate all state logic 4) Ensure functionality is unaffected. This task requires deep understanding of current state management logic and overall architecture.",
+    "labels": ["refactor", "architecture"],
+    "complexity": "high",
+    "files": ["src/context/TaskContext.tsx", "src/App.tsx", "src/components/**/*.tsx"],
+    "contextRequired": "high",
+    "estimatedTime": "4-6 hours"
+  },
+  {
+    "id": 11,
+    "title": "Fix priority display color issue",
+    "description": "In TaskItem.tsx, the priority label's CSS class name uses template strings, but the class name is not correctly applied when rendered. Check the className binding on line 12. This is an obvious bug with clear reproduction steps: add a task, select a priority, check the rendered HTML.",
+    "labels": ["bug"],
+    "complexity": "low",
+    "files": ["src/components/TaskItem.tsx"],
+    "contextRequired": false,
+    "estimatedTime": "10 minutes"
+  },
+  {
+    "id": 12,
+    "title": "Improve form validation and error messages",
+    "description": "TaskForm currently has no input validation, users can submit empty tasks. Need to add: 1) Form validation logic 2) Error message UI 3) Prevent duplicate submissions. This task has a small scope, only needs to be completed within the TaskForm component, doesn't require understanding other components.",
+    "labels": ["enhancement", "validation"],
+    "complexity": "low",
+    "files": ["src/components/TaskForm.tsx", "src/components/TaskForm.css"],
+    "contextRequired": false,
+    "estimatedTime": "30 minutes - 1 hour"
+  },
+  {
+    "id": 13,
+    "title": "Add keyboard shortcut support",
+    "description": "Improve user experience by adding keyboard shortcuts: Ctrl/Cmd+K to focus search, Enter to add task, Delete to remove selected task, etc. Need to implement global keyboard event listeners and focus management. This feature is relatively independent but requires understanding React event system and accessibility.",
+    "labels": ["feature", "accessibility"],
+    "complexity": "medium",
+    "files": ["src/hooks/useKeyboardShortcuts.ts", "src/App.tsx"],
+    "contextRequired": "medium",
+    "estimatedTime": "2-3 hours"
+  },
+  {
+    "id": 14,
+    "title": "Implement task search functionality",
+    "description": "Add a search box that supports searching by task title and description. Need to: 1) Create SearchBar component 2) Implement search logic (support fuzzy matching) 3) Highlight matching text 4) Integrate into main interface. This feature has clear boundaries and can be developed as an independent module.",
+    "labels": ["feature"],
+    "complexity": "medium",
+    "files": ["src/components/SearchBar.tsx", "src/utils/search.ts", "src/App.tsx"],
+    "contextRequired": "low",
+    "estimatedTime": "2-3 hours"
+  },
+  {
+    "id": 15,
+    "title": "Add task statistics panel",
+    "description": "Add statistics information at the top of the page: total tasks, completed count, incomplete count, task distribution by priority. Need to create a StatsPanel component that calculates statistics from the task list. This task has a small scope, mainly display logic, doesn't require modifying core functionality.",
+    "labels": ["feature", "ui"],
+    "complexity": "low-medium",
+    "files": ["src/components/StatsPanel.tsx", "src/App.tsx"],
+    "contextRequired": "low",
+    "estimatedTime": "1-2 hours"
+  },
+  {
+    "id": 16,
+    "title": "Implement drag-and-drop sorting",
+    "description": "Allow users to reorder tasks by dragging. Need to integrate a drag-and-drop library (e.g., react-beautiful-dnd or @dnd-kit), implement drag logic, and update task order storage. This task requires understanding drag-and-drop APIs and state synchronization, but feature boundaries are clear.",
+    "labels": ["feature", "ui"],
+    "complexity": "medium-high",
+    "files": ["src/components/TaskList.tsx", "src/App.tsx"],
+    "contextRequired": "medium",
+    "estimatedTime": "3-4 hours"
+  },
+  {
+    "id": 17,
+    "title": "Add dark theme support",
+    "description": "Implement theme switching functionality, supporting light and dark themes. Need to: 1) Create theme Context 2) Define CSS variables 3) Update all component styles 4) Add theme toggle button 5) Save user preferences. This task involves multiple files, but the modification pattern for each file is similar and can be progressed step by step.",
+    "labels": ["feature", "ui"],
+    "complexity": "medium",
+    "files": ["src/context/ThemeContext.tsx", "src/**/*.css", "src/components/ThemeToggle.tsx"],
+    "contextRequired": "low",
+    "estimatedTime": "3-4 hours"
+  },
+  {
+    "id": 18,
+    "title": "Optimize mobile responsive layout",
+    "description": "Current interface experience is poor on mobile devices. Need to optimize: 1) Responsive layout (using media queries) 2) Touch-friendly interactions 3) Mobile navigation optimization. This task is mainly CSS and layout adjustments, doesn't require modifying core logic.",
+    "labels": ["enhancement", "responsive"],
+    "complexity": "low-medium",
+    "files": ["src/**/*.css"],
+    "contextRequired": "low",
+    "estimatedTime": "2-3 hours"
+  },
+  {
+    "id": 19,
+    "title": "Refactor core architecture: implement plugin system",
+    "description": "To support future extensibility, need to refactor to a plugin-based architecture. This involves: 1) Designing plugin interfaces 2) Refactoring core components to support plugins 3) Implementing plugin registration mechanism 4) Migrating existing functionality to plugin system. This is a large refactoring that requires deep understanding of the entire project architecture and design patterns.",
+    "labels": ["refactor", "architecture"],
+    "complexity": "very-high",
+    "files": ["src/core/**", "src/plugins/**", "src/**/*.tsx"],
+    "contextRequired": "very-high",
+    "estimatedTime": "1-2 weeks"
+  },
+  {
+    "id": 20,
+    "title": "Improve error handling and user feedback",
+    "description": "Current application lacks error handling mechanisms. Need to add: 1) Global error boundary component 2) Toast notification system 3) Success/failure feedback for operations 4) Network error handling. This task can be implemented step by step, with each part being relatively independent.",
+    "labels": ["enhancement", "error-handling"],
+    "complexity": "medium",
+    "files": ["src/components/ErrorBoundary.tsx", "src/components/Toast.tsx", "src/App.tsx"],
+    "contextRequired": "medium",
+    "estimatedTime": "2-3 hours"
+  },
+  {
+    "id": 21,
+    "title": "Update task completion status logic",
+    "description": "The task completion toggle button needs to be fixed. Currently clicking it doesn't always update the state correctly. Just need to check the onClick handler in TaskItem.tsx and make sure it calls the right function. This is a simple one-line fix.",
+    "labels": ["bug"],
+    "complexity": "low",
+    "files": ["src/components/TaskItem.tsx"],
+    "contextRequired": "high",
+    "estimatedTime": "15 minutes"
+  },
+  {
+    "id": 22,
+    "title": "Add task export to CSV functionality",
+    "description": "Users want to export their tasks to a CSV file. This involves: 1) Creating a utility function to convert task data to CSV format 2) Adding an export button in the UI 3) Triggering file download. Each step is straightforward and well-documented. The CSV format is standard and doesn't require special handling. This can be completed as three independent sub-tasks.",
+    "labels": ["feature"],
+    "complexity": "medium",
+    "files": ["src/utils/export.ts", "src/components/ExportButton.tsx", "src/App.tsx"],
+    "contextRequired": "low",
+    "estimatedTime": "2-3 hours"
+  },
+  {
+    "id": 23,
+    "title": "Fix memory leak in task list component",
+    "description": "There's a memory leak when tasks are deleted. Need to ensure event listeners and subscriptions are properly cleaned up. Check useEffect hooks in TaskList.tsx and remove any missing cleanup functions. This is a critical bug that could cause performance issues.",
+    "labels": ["bug", "performance"],
+    "complexity": "medium",
+    "files": ["src/components/TaskList.tsx"],
+    "contextRequired": "high",
+    "estimatedTime": "1 hour"
+  },
+  {
+    "id": 24,
+    "title": "Add task tags/categories feature",
+    "description": "Implement a tagging system where users can assign multiple tags to tasks and filter by tags. This requires: 1) Extending the Task type to include tags array 2) Creating a TagInput component 3) Adding tag display in TaskItem 4) Implementing tag-based filtering. While this touches multiple files, each component can be developed independently and the data structure is straightforward.",
+    "labels": ["feature"],
+    "complexity": "medium-high",
+    "files": ["src/types.ts", "src/components/TagInput.tsx", "src/components/TaskItem.tsx", "src/App.tsx"],
+    "contextRequired": "medium",
+    "estimatedTime": "4-5 hours"
+  },
+  {
+    "id": 25,
+    "title": "Improve accessibility for screen readers",
+    "description": "The application needs better ARIA labels and semantic HTML to work properly with screen readers. Need to add aria-label attributes to buttons, proper heading hierarchy, and keyboard navigation support. This is mainly adding attributes to existing components, doesn't require changing functionality.",
+    "labels": ["enhancement", "accessibility"],
+    "complexity": "low-medium",
+    "files": ["src/**/*.tsx"],
+    "contextRequired": "medium",
+    "estimatedTime": "2-3 hours"
+  },
+  {
+    "id": 26,
+    "title": "Refactor component prop types to use TypeScript interfaces",
+    "description": "Currently some components use inline type definitions. We want to extract these to proper TypeScript interfaces in a types file. This is a straightforward refactoring - just moving type definitions and updating imports. No logic changes needed.",
+    "labels": ["refactor"],
+    "complexity": "low",
+    "files": ["src/types.ts", "src/components/**/*.tsx"],
+    "contextRequired": "high",
+    "estimatedTime": "1-2 hours"
+  },
+  {
+    "id": 27,
+    "title": "Add task templates feature",
+    "description": "Allow users to create task templates that can be reused. This feature involves: 1) Creating a template data structure 2) Adding template creation UI 3) Implementing template selection when creating new tasks 4) Storing templates in localStorage. The implementation can be broken down into clear steps, and templates are stored separately from regular tasks, so it won't affect existing functionality.",
+    "labels": ["feature"],
+    "complexity": "medium",
+    "files": ["src/types.ts", "src/components/TemplateManager.tsx", "src/components/TaskForm.tsx", "src/utils/storage.ts"],
+    "contextRequired": "low",
+    "estimatedTime": "3-4 hours"
+  },
+  {
+    "id": 28,
+    "title": "Optimize bundle size and code splitting",
+    "description": "The application bundle is getting large. Need to analyze the bundle, identify large dependencies, implement code splitting for routes (if any), and lazy load heavy components. This requires understanding webpack/vite configuration and React lazy loading patterns. The optimization strategy needs to be carefully planned to avoid breaking existing functionality.",
+    "labels": ["optimization", "performance"],
+    "complexity": "high",
+    "files": ["vite.config.ts", "src/**/*.tsx"],
+    "contextRequired": "very-high",
+    "estimatedTime": "1-2 days"
+  },
+  {
+    "id": 29,
+    "title": "Add task comments/notes section",
+    "description": "Users want to add comments or notes to individual tasks. This is a simple feature - just add a textarea in TaskItem that shows when expanded, and store the comment in the task object. The UI change is minimal and the data structure just needs one additional field.",
+    "labels": ["feature", "ui"],
+    "complexity": "low",
+    "files": ["src/types.ts", "src/components/TaskItem.tsx", "src/App.tsx"],
+    "contextRequired": "medium",
+    "estimatedTime": "1 hour"
+  },
+  {
+    "id": 30,
+    "title": "Implement task synchronization with backend API",
+    "description": "We need to connect the frontend to a REST API backend for task synchronization. This involves: 1) Setting up API service layer 2) Implementing CRUD operations 3) Handling loading and error states 4) Adding conflict resolution for concurrent edits 5) Implementing offline support with sync queue. The API endpoints are already documented, but the sync logic needs careful design to handle edge cases and ensure data consistency.",
+    "labels": ["feature", "backend"],
+    "complexity": "very-high",
+    "files": ["src/services/api.ts", "src/hooks/useTaskSync.ts", "src/App.tsx"],
+    "contextRequired": "very-high",
+    "estimatedTime": "1-2 weeks"
+  }
+]
