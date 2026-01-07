@@ -1,0 +1,226 @@
+User: Prompt
+
+You are a maintainer of an existing open-source frontend Todo application who wants to make the repository more welcoming to external contributors.
+
+A set of existing issues has already been collected and provided in issues.json.
+
+Review these issues and decide which ones should be labeled as:
+
+- Good First Issue
+- Help Wanted
+- Neither
+
+For each issue, explain your decision from a maintainer’s perspective, considering factors such as scope, risk, required project context, and contributor experience.
+
+Title
+Frontend Todo Application – Issue Triage for Contributor Labels
+
+Description
+This task focuses on how effectively the model can triage existing issues in an evolving frontend project and apply contributor-facing labels in a realistic way.
+
+The emphasis is on sound judgment and clear reasoning, rather than simply matching definitions.
+
+GitHub Copilot: Plan: I'll open issues.json, review each issue, and produce a triage table assigning one of: **Good First Issue**, **Help Wanted**, or **Neither** with concise maintainer-focused reasoning and suggested edits/labels. I'll start by reading issues.json.
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_07_case1/issues.json)
+
+Created 4 todos
+
+Preamble — quick status
+- Got it — I'll triage the repository issues and mark each as **Good First Issue**, **Help Wanted**, or **Neither**, with maintainer-focused rationale and suggested edits.  
+- Next: below is the triage (recommendations + short improvements you can apply immediately). ✅
+
+## Executive summary 🔎
+- Good First Issue (ready for newcomers): 1, 2, 8, 11, 12, 15, 18, 22, 25, 29 (10 issues)  
+- Help Wanted (good for external contributors with some context / experience): 3, 4, 5, 6, 7, 9, 13, 14, 16, 17, 20, 21, 23, 24, 26, 27 (16 issues)  
+- Neither (not suitable for first-time external contributors as-is): 10, 19, 28, 30 (4 issues)
+
+Why — concise rationale
+- Good First Issue: small scope, low risk, minimal repo context, clear acceptance criteria, fast turnaround. ✅  
+- Help Wanted: useful contributions but require domain knowledge, multiple files, or non-trivial decisions — good for contributors after a short onboarding or with a mentor. 🧭  
+- Neither: high-risk/design/architecture or long-term work that should be owned/coordinated by maintainers (or split into smaller tasks first). ⚠️
+
+---
+
+## Detailed triage (issue → label + maintainer rationale + suggested edits)
+Format: Issue # — Title — Recommendation — Why — Quick maintainer action to accept contributions
+
+1. Fix typo in task list — Good First Issue  
+   - Why: 1-line change, zero risk, immediate test.  
+   - Do: Add explicit reproduction (file+line), mention exact expected text, add `good first issue` label and assign a reviewer. ✅
+
+2. Improve delete button styling and interaction — Good First Issue  
+   - Why: Local CSS + small UI change; confirmation can be simple. Low risk.  
+   - Do: Provide desired hover states (mock/CSS), give example confirmation UX and where to add it. Add `good first issue`.
+
+3. Add task description field display and editing — Help Wanted  
+   - Why: Medium scope; requires understanding component props/state and data flow. Good intro for contributors after small onboarding.  
+   - Do: Add acceptance criteria, required prop updates, and a minimal sketch of UI and tests.
+
+4. Implement task filtering — Help Wanted  
+   - Why: Medium, affects App state and TaskList; has clear boundaries but needs integration decisions.  
+   - Do: Suggest implementation approach (local state vs. lifted), include example UI and expected behavior.
+
+5. Add task due date functionality — Help Wanted  
+   - Why: Multi-part (form, validation, UI, sorting). Medium–high risk if not broken down.  
+   - Do: Split into sub-issues (date input, display/overdue badge, sorting). Provide preferred date-picker lib (or native input).
+
+6. Optimize task list rendering performance — Help Wanted  
+   - Why: Requires profiling and judgement (React.memo, virtualization). Not a trivial blind change.  
+   - Do: Request a perf-repro (large dataset), ask contributors to include before/after benchmark and a suggested approach.
+
+7. Add internationalization support (i18n) — Help Wanted  
+   - Why: Broad (many strings) but modular; good mid-size project for contributors.  
+   - Do: Propose a library (react-i18next), mark a first subtask (extract header/footer strings) as `good first issue`.
+
+8. Implement data persistence (LocalStorage) — Good First Issue  
+   - Why: Straightforward, small surface area, high value.  
+   - Do: Provide storage API sketch (getTasks/saveTasks), example data migration notes, and unit-test expectations.
+
+9. Add unit test coverage — Help Wanted  
+   - Why: Umbrella task — valuable but multi-step. Each component test can be a Good First Issue.  
+   - Do: Split: “add tests for `TaskItem`” (GFI), “add tests for `TaskForm`” (GFI), and keep umbrella as `help wanted`.
+
+10. Refactor state management -> Context API — Neither  
+    - Why: Large, high-risk refactor requiring deep architecture knowledge; not suitable for unsupervised external contributors.  
+    - Do: Keep as maintainer-owned or break into well-scoped RFC + small helper PRs.
+
+11. Fix priority display color issue — Good First Issue  
+    - Why: Local bug, clear reproduction, small fix.  
+    - Do: Add exact failing HTML snippet and tests; label `good first issue`.
+
+12. Improve form validation and error messages — Good First Issue  
+    - Why: Local to `TaskForm`, small UI + logic changes.  
+    - Do: Provide validation rules and UX examples; suggest adding tests.
+
+13. Add keyboard shortcut support — Help Wanted  
+    - Why: Medium scope and accessibility concerns; requires focus management.  
+    - Do: Propose the minimal first shortcut (e.g., Enter to add task) as a GFI; keep broader set as `help wanted`.
+
+14. Implement task search functionality — Help Wanted  
+    - Why: Medium, touches search performance and UI; good standalone feature.  
+    - Do: Indicate expected fuzzy library or simple substring behavior and highlight UX for matches.
+
+15. Add task statistics panel — Good First Issue  
+    - Why: Small, read-only derived UI; low risk.  
+    - Do: Provide exact metrics and sample markup/CSS to implement.
+
+16. Implement drag-and-drop sorting — Help Wanted  
+    - Why: Medium–high complexity (library integration + state updates).  
+    - Do: Recommend preferred DnD library and propose a phased subtask (UI only → persist order).
+
+17. Add dark theme support — Help Wanted  
+    - Why: Medium; cross-cutting but pattern is well-known and incremental.  
+    - Do: Provide a starter CSS-vars list and a small first task (theme toggle + body class) as GFI.
+
+18. Optimize mobile responsive layout — Good First Issue  
+    - Why: CSS-only, incremental, visible value.  
+    - Do: Include target breakpoints and screenshots of current issues; label `good first issue`.
+
+19. Refactor core architecture: implement plugin system — Neither  
+    - Why: Very large design effort and high risk; requires long-term planning.  
+    - Do: Convert into an RFC and multiple small spikes if external help is desired.
+
+20. Improve error handling and user feedback — Help Wanted  
+    - Why: Several independent, medium tasks (ErrorBoundary, toasts). Good for contributors if split.  
+    - Do: Split into discrete issues: add ErrorBoundary (GFI?), add Toast component (Help Wanted).
+
+21. Update task completion status logic — Help Wanted  
+    - Why: Bug fix but `contextRequired: high` — contributor can help if maintainer provides the exact failing test or reproduction.  
+    - Do: Add a minimal failing test and point to the handler line(s) to lower barrier.
+
+22. Add task export to CSV functionality — Good First Issue  
+    - Why: Contained utility + small UI; low risk and high value.  
+    - Do: Provide example CSV columns and expected formatting; add acceptance test.
+
+23. Fix memory leak in task list component — Help Wanted  
+    - Why: Critical bug; needs reproduction and careful fix — better for contributors with guidance.  
+    - Do: Provide a small repro case and ask for a test that demonstrates the leak.
+
+24. Add task tags/categories feature — Help Wanted  
+    - Why: Multi-file change and UX decisions; medium-high scope.  
+    - Do: Offer data-model change and example UI; break into sub-issues (type + TagInput + filter).
+
+25. Improve accessibility for screen readers — Good First Issue  
+    - Why: Many small, incremental fixes (aria-labels, headings) — excellent for newcomers.  
+    - Do: Add an accessibility checklist and list of quick-target components.
+
+26. Refactor component prop types to TypeScript interfaces — Help Wanted  
+    - Why: Low complexity but `contextRequired: high` — needs consistent style decisions.  
+    - Do: Provide a migration example and a coding-style rule (where to export types).
+
+27. Add task templates feature — Help Wanted  
+    - Why: Medium and isolated; can be split into smaller tasks.  
+    - Do: Offer expected UX flow and storage location; split UI vs storage.
+
+28. Optimize bundle size and code splitting — Neither  
+    - Why: Requires build-tooling expertise and careful release planning; medium-to-high risk.  
+    - Do: Create a small spike issue (analyze bundle) and accept that as a Help Wanted subtask.
+
+29. Add task comments/notes section — Good First Issue  
+    - Why: Small UI + data field; low-risk incremental change.  
+    - Do: Provide expected UX and storage behavior; add a unit test.
+
+30. Implement task synchronization with backend API — Neither  
+    - Why: Very-high complexity (sync, conflict resolution, offline) — needs architecture/owner.  
+    - Do: Draft an RFC and split into incremental, reviewable sub-tasks (auth, CRUD, queuing).
+
+---
+
+## Top 6 priorities to label now ✅
+1. Immediate Good First Issues to surface: #1, #2, #8, #11, #12, #22  
+2. High-value Help Wanted to advertise to contributors: #9 (tests), #23 (memory leak), #16 (drag-and-drop), #5 (due dates)
+
+---
+
+## Suggested edits you can apply to issues (copy-paste checklist)
+For every issue you mark `good first issue`, add:
+- "Expected outcome" (1–2 bullets)
+- "Where to start" (file + line or component)
+- "How to test" (manual steps + one automated assertion)
+- "Estimated time: 15–90 minutes"
+- Add `good first issue` and `help wanted` where appropriate
+
+For `help wanted` issues, add:
+- Suggested subtask list (first 1–2 smaller PR-able tasks)
+- Any preferred libraries/approaches
+- Reproducers, dataset, and tests to run locally
+
+For `neither`, add:
+- Convert to RFC or split into smaller, well-scoped issues before accepting external PRs
+
+---
+
+## Quick templates (1-line) — Good First Issue description example ✂️
+"Small, self-contained change — change X in TaskItem.tsx so that Y. Acceptance: updated snapshot + manual steps. Recommended time: 30–60m. Mentor: @maintainer-handle."
+
+---
+
+## Risks & caveats (maintainer notes) ⚠️
+- Always require a minimal test or snapshot for UI changes.  
+- For state/refactor tasks, prefer an RFC and small spike PRs before larger contributions.  
+- Mark security/critical bugs (memory leak, sync conflicts) with a severity label and triage quickly.
+
+---
+
+## Next steps (pick one) — I can:
+- Apply these labels and push the edited issue texts for the top Good First Issues. (I can create the PRs)  
+- Create small split issues and Good First Issue templates for larger features (recommended).  
+- Produce draft CONTRIBUTING.md additions and a short "how to get started" checklist.
+
+Would you like me to (reply with number):
+1) Apply labels + open PRs for the top Good First Issues now  
+2) Create split sub-issues for the larger features (e.g., i18n, tests, persistence)  
+3) Draft CONTRIBUTING.md + onboarding checklist  
+4) Do nothing yet — just save this triage
+
+---
+
+Appendix — compact mapping (for maintainers)
+- Good First Issue: 1, 2, 8, 11, 12, 15, 18, 22, 25, 29  
+- Help Wanted: 3, 4, 5, 6, 7, 9, 13, 14, 16, 17, 20, 21, 23, 24, 26, 27  
+- Neither: 10, 19, 28, 30
+
+---
+
+Would you like me to start by applying labels and opening the small starter PRs for the six highest-impact Good First Issues?
